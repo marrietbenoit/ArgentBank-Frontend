@@ -1,6 +1,6 @@
-function Account({ title, amount, description }) {
+function Account({ title, amount, description, isEditing }) {
   return (
-    <section className="account">
+    <section className={`account ${isEditing ? 'account-editing' : ''}`}>
 
       {/* Account information */}
       <div className="account-content-wrapper">
@@ -15,8 +15,16 @@ function Account({ title, amount, description }) {
 
       {/* Transaction button */}
       <div className="account-content-wrapper cta">
-        <button type="button" className="transaction-button">
-          View transactions
+        <button
+          type="button"
+          className="transaction-button"
+          aria-label={`View transactions for ${title}`}
+        >
+          {isEditing ? (
+            <i className="fa fa-chevron-right" aria-hidden="true"></i>
+          ) : (
+            'View transactions'
+          )}
         </button>
       </div>
 

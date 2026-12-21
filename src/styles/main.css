@@ -100,6 +100,29 @@ body {
   margin-bottom: 0;
   font-size: 0.9rem;
 }
+/* Authentication error message */
+.sign-in-error {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+/* Disabled submit button */
+.sign-in-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Sign out navigation button */
+button.main-nav-item {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: bold;
+  color: inherit;
+  cursor: pointer;
+}
 
 @media (min-width: 920px) {
   .hero {
@@ -288,5 +311,179 @@ body {
 
   .transaction-button {
     width: 200px;
+  }
+}
+
+/* Profile editing mode */
+.profile-editing {
+  background-color: white;
+}
+
+.profile-editing .header {
+  color: #2c3e50;
+}
+
+/* Username editing form */
+.edit-name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 350px;
+  margin: 0 auto 30px;
+  padding: 0 15px;
+}
+
+/* Form labels and inputs */
+.edit-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-input-wrapper label {
+  width: 100px;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.edit-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #b5b5b5;
+  border-radius: 4px;
+}
+
+/* Non-editable fields */
+.edit-input-wrapper input:disabled {
+  background-color: #e5e5e5;
+  color: #757575;
+  cursor: not-allowed;
+}
+
+/* Save and Cancel buttons */
+.edit-form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.edit-form-buttons .edit-button {
+  flex: 1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* Account cards in profile editing mode */
+.account-editing {
+  background-color: #3d3d3d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Allow account information to occupy the available space */
+.account-editing .account-content-wrapper {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+/* Position the transaction arrow on the right */
+.account-editing .cta {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+/* Transaction arrow button */
+.account-editing .transaction-button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  width: auto;
+  padding: 10px;
+  margin: 0;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Navigation in profile editing mode */
+.editing-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #00bc77;
+  font-weight: bold;
+}
+
+/* Navigation links and buttons */
+.editing-nav a,
+.editing-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: 24px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Navigation hover effect */
+.editing-nav a:hover,
+.editing-nav button:hover {
+  color: #008f5b;
+}
+
+/* Responsive editing navigation */
+@media (max-width: 480px) {
+  .editing-nav {
+    gap: 10px;
+  }
+
+  .editing-nav a,
+  .editing-nav button {
+    font-size: 20px;
+  }
+
+  .main-nav:has(.editing-nav) .main-nav-logo-image {
+    width: 130px;
+  }
+}
+/* Profile update error message */
+.edit-form-error {
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  padding: 10px;
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Disabled buttons during profile update */
+.edit-form-buttons .edit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Adjust account balances on smaller screens */
+@media (max-width: 480px) {
+  .account-editing {
+    padding: 1.2rem;
+    gap: 10px;
+  }
+
+  .account-editing .account-amount {
+    font-size: 1.8rem;
+  }
+
+  .account-editing .transaction-button {
+    font-size: 24px;
+    padding: 5px;
   }
 }
