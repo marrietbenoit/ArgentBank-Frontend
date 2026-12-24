@@ -1,23 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Router from './router/Router'
 import './App.css'
 
-function App() {
+function AppContent() {
   // Manage the profile editing mode
   const [isEditing, setIsEditing] = useState(false)
-
-  // Retrieve the current page location
-  const location = useLocation()
-
-  // Reset editing mode when leaving the profile page
-  useEffect(() => {
-    if (location.pathname !== '/profile') {
-      setIsEditing(false)
-    }
-  }, [location.pathname])
 
   return (
     <>
@@ -37,6 +27,14 @@ function App() {
       <Footer />
     </>
   )
+}
+
+function App() {
+  // Retrieve the current page location
+  const location = useLocation()
+
+  // Reset local state when navigating to another page
+  return <AppContent key={location.pathname} />
 }
 
 export default App
